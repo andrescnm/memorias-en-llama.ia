@@ -1,0 +1,81 @@
+Descripción general
+
+Memorias en Llama es una aplicación donde los usuarios pueden registrar, organizar y revivir recuerdos en forma de relatos, fotos, audios o videos. La app conecta memorias con emociones, viajes y seres queridos, y las transforma en experiencias compartidas. Además, integra una comunidad basada en la interacción, un sistema de gamificación y la personalización de velas aromáticas inspiradas en los relatos.
+
+El diseño busca transmitir calma y nostalgia: un front suave, relajante, con colores neutros (beige, crema, blanco humo) acompañados de verdes pálidos, azules claros y acentos cálidos en dorado o cobre.
+
+📌 Historias de usuario — Funcionalidades
+1. Registro, perfil y exploración
+
+Como visitante, quiero entrar a la app y leer relatos públicos, para inspirarme antes de registrarme.
+
+Como usuario nuevo, quiero registrarme con correo o redes sociales (solo para validar), elegir un alias y subir un avatar opcional, para tener un perfil que proteja mi privacidad.
+
+Como usuario, quiero ver mis puntos, mis relatos guardados, mis velas compradas y mis badges, para entender mi actividad en la comunidad.
+
+Como usuario, quiero explorar relatos de otras personas con etiquetas de sentimientos (alegría, nostalgia, calma, amor), para descubrir experiencias afines.
+
+Como usuario, quiero dar “like” o dejar comentarios en relatos de otros, para conectar con la comunidad.
+
+2. Creación de memorias
+
+Como usuario nostálgico, quiero registrar una memoria con texto, fotos, audios o videos, para capturar un momento especial.
+
+Como usuario detallista, quiero añadir fecha, lugar y etiquetas emocionales, para organizar mejor mis recuerdos.
+
+Como hijo que quiere recordar a su madre, quiero escribir memorias sobre un ser querido y acompañarlas con fotos o audios, para mantener vivo su legado.
+
+Como viajero, quiero registrar una memoria sobre un viaje especial (ejemplo: nuestro viaje a Paipa con mis papás y mi esposa), para revivir la experiencia cuando lo desee.
+
+3. Organización y búsqueda
+
+Como usuario con muchas memorias guardadas, quiero tener un buscador por fechas, lugares o etiquetas, para encontrar recuerdos específicos fácilmente.
+
+Como usuario curioso, quiero ver mis memorias organizadas en una línea de tiempo interactiva, para navegar mi historia de vida.
+
+4. Perfil y comunidad
+
+Como usuario social, quiero compartir una memoria con mi familia o amigos en la aplicación, para que ellos puedan agregar recuerdos relacionados.
+
+Como familiar de alguien que partió, quiero acceder a las memorias que otros han escrito sobre esa persona, para mantener viva su historia.
+
+Como usuario comunitario, quiero unirme a grupos temáticos (ej. viajes en familia, recuerdos de infancia), para compartir experiencias afines.
+
+5. Gamificación y recompensas
+
+Como usuario activo, quiero ganar puntos por crear relatos, dar likes o comentar, para canjearlos por descuentos en velas personalizadas.
+
+Como usuario coleccionista, quiero recibir badges por hitos (ej. 10 relatos creados, primer recuerdo compartido), para motivarme a seguir participando.
+
+6. Sugerencia de velas personalizadas
+
+Como usuario que crea un relato, quiero que la app me sugiera una vela con aroma acorde al sentimiento (ej. lavanda para calma, vainilla para nostalgia), para revivir la experiencia a través de los sentidos.
+
+Como usuario que guarda varias memorias, quiero recibir recomendaciones de velas personalizadas basadas en mis relatos, para elegir las que más me conectan.
+
+7. Interacción y contacto
+
+Como usuario curioso, quiero tener una sección de contacto directo (WhatsApp, email, formulario), para resolver dudas sobre productos o pedidos.
+
+Como usuario interesado, quiero poder seguir las redes sociales del emprendimiento desde la app, para estar al tanto de novedades y promociones.
+
+8. Recordatorios emocionales
+
+Como usuario sensible, quiero recibir notificaciones en fechas importantes (cumpleaños, aniversarios, viajes), para reconectar con memorias significativas.
+
+9. Protección y seguridad
+
+Como usuario precavido, quiero que mis memorias estén encriptadas y respaldadas en la nube, para no perderlas nunca.
+
+Como usuario preocupado por la privacidad, quiero decidir qué memorias son privadas, compartidas con familia o públicas, para tener control sobre mi información.
+
+🌟 Resumen narrativo
+
+Memorias en Llama es un lugar donde los recuerdos se convierten en fuego vivo.
+Laura, Luis y Andrés lo concibieron no solo como un negocio de velas aromáticas, sino como un espacio digital para que las personas guarden lo que aman: un viaje especial, una tarde con su familia, o la memoria de alguien que ya no está.
+
+Los usuarios pueden crear relatos con fotos y audios, explorarlos en una línea de tiempo o compartirlos con la comunidad. Cada experiencia puede llevar etiquetas emocionales que luego se traducen en recomendaciones de velas: aromas que evocan la calma de un viaje al mar, la nostalgia de un cumpleaños o la ternura de un recuerdo familiar.
+
+La comunidad puede dar likes, comentar, formar grupos temáticos, y ganar puntos que se convierten en descuentos o insignias. Todo bajo un diseño cálido y seguro, donde la privacidad está en manos de cada usuario.
+
+En esencia, Memorias en Llama es tanto un diario colectivo como un puente sensorial: une el relato digital con la experiencia física de una vela, para que los recuerdos nunca se apaguen.
