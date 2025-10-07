@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
+import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Heart, MessageCircle, Share2, ArrowLeft, MapPin, Calendar } from "lucide-react";
@@ -374,6 +375,8 @@ export default function MemoryDetail() {
           </div>
         )}
       </main>
+
+      <Footer />
     </div>
   );
 }

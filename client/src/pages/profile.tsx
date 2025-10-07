@@ -6,6 +6,7 @@ import { isUnauthorizedError } from "@/lib/authUtils";
 import Navigation from "@/components/navigation";
 import MemoryCard from "@/components/memory-card";
 import GamificationDashboard from "@/components/gamification-dashboard";
+import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { User, Settings, Award, Clock, Book, Heart } from "lucide-react";
@@ -276,6 +277,8 @@ export default function Profile() {
           </TabsContent>
         </Tabs>
       </main>
+
+      <Footer />
     </div>
   );
 }

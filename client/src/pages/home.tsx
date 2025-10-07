@@ -8,6 +8,7 @@ import MemoryCard from "@/components/memory-card";
 import Timeline from "@/components/timeline";
 import CreateMemoryModal from "@/components/create-memory-modal";
 import GamificationDashboard from "@/components/gamification-dashboard";
+import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Plus, Search, Filter } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -217,6 +218,8 @@ export default function Home() {
         onClose={() => setShowCreateModal(false)}
         onMemoryCreated={handleMemoryCreated}
       />
+
+      <Footer />
     </div>
   );
 }
