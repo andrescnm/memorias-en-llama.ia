@@ -1,14 +1,20 @@
 import { useQuery } from "@tanstack/react-query";
 
 export function useAuth() {
-  const { data: user, isLoading } = useQuery({
+  const { data: user, isLoading, isError } = useQuery({
     queryKey: ["/api/auth/user"],
     retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    staleTime: 5 * 60 * 1000, // 5 minutes
   });
+
+  // If there's an error (401), treat it as not authenticated but not loading
+  const actuallyLoading = isLoading && !isError;
 
   return {
     user,
-    isLoading,
+    isLoading: actuallyLoading,
     isAuthenticated: !!user,
   };
 }
