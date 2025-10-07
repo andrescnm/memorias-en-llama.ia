@@ -1,0 +1,142 @@
+Refactoriza mi proyecto **Memorias en Llama** (Next.js + React + TypeScript + Tailwind). Somos un e-commerce de **velas aromatizadas basadas en recuerdos/emociones** (no es sitio médico). Necesito: (1) un **configurador de velas por memoria** en 3 pasos, (2) mejoras en el home para conversión, (3) data mock y utilidades. Mantén tono cálido (beige/café/crema), precios en **COP** con **IVA 19% incluido**, y accesibilidad AA. No cambies el backend; solo UI/UX y componentes.
+
+### Crear/actualizar archivos
+
+1. `data/scents.ts`
+
+* Tipos:
+
+```ts
+export type Emotion = "Amor"|"Nostalgia"|"Alegría"|"Calma"|"Aventura";
+export type Note = { id:string; name:string; family:"Floral"|"Cítrica"|"Amaderada"|"Dulce"|"Herbal"|"Marina" };
+```
+
+* Datos:
+
+```ts
+export const NOTES: Note[] = [
+  {id:"coco",name:"Coco",family:"Dulce"},
+  {id:"vainilla",name:"Vainilla",family:"Dulce"},
+  {id:"salmarina",name:"Sal marina",family:"Marina"},
+  {id:"pino",name:"Pino",family:"Herbal"},
+  {id:"eucalipto",name:"Eucalipto",family:"Herbal"},
+  {id:"ambar",name:"Ámbar",family:"Amaderada"},
+  {id:"cedro",name:"Cedro",family:"Amaderada"},
+  {id:"naranja",name:"Naranja",family:"Cítrica"},
+  {id:"lavanda",name:"Lavanda",family:"Floral"}
+];
+export const EMOTION_MAP: Record<Emotion,string[]> = {
+  Amor:["vainilla","ambar","cedro"],
+  Nostalgia:["lavanda","vainilla"],
+  Alegría:["naranja","coco"],
+  Calma:["lavanda","eucalipto"],
+  Aventura:["pino","salmarina","cedro"]
+};
+export const MEMORY_PRESETS = [
+  { id:"costa-caribe", title:"Costa Caribe", notes:["coco","salmarina","vainilla"], cover:"/presets/costa.jpg" },
+  { id:"montana-boyaca", title:"Montaña de Boyacá", notes:["pino","eucalipto","cedro"], cover:"/presets/montana.jpg" },
+  { id:"ciudad-noche", title:"Ciudad de Noche", notes:["ambar","cedro","vainilla"], cover:"/presets/ciudad.jpg" }
+];
+```
+
+2. `lib/money.ts`
+
+```ts
+export const formatCOP = (n:number)=> new Intl.NumberFormat(
+  "es-CO",{style:"currency",currency:"COP",minimumFractionDigits:0}
+).format(n) + " (IVA 19% incluido)";
+```
+
+3. `lib/sku.ts`
+
+```ts
+export function buildSKU({notes,size}:{notes:string[];size:"230g"|"120g"}) {
+  const code = notes.slice(0,3).map(n=>n.slice(0,3).toUpperCase()).join("-");
+  return `${size==='230g'?'MG':'SM'}-${code}`;
+}
+```
+
+4. `components/Home/Hero.tsx`
+
+* Hero con gradiente crema→café suave.
+* Título: **“Convierte tus recuerdos en velas aromáticas únicas.”**
+* Subtítulo: “Elige una memoria, mapea emociones y te sugerimos aromas.”
+* CTA principal: botón grande a `/crear-vela` y, debajo, sellos: “Hecho a mano en Colombia · Envío nacional · Satisfacción garantizada”.
+* A11y: `<h1>` válido, contraste AA, `aria-label` en CTA.
+
+5. `components/ProductCard.tsx`
+
+* Props: `{image:string; name:string; price:number; onAdd?:()=>void; onConfigure?:()=>void;}`.
+* Foto, nombre, `formatCOP(price)`, badge “Hecho a mano en Colombia”.
+* Botones: “Añadir” y link “Configurar a partir de esta mezcla”.
+
+6. `components/Home/UGCCarousel.tsx`
+
+* Carrusel horizontal (`overflow-x-auto`, snap) con 6 tarjetas: foto + frase corta de usuario (“Guardé la voz de mi abuela…”).
+* Autoplay suave (setInterval) y pausar en hover; accesible (`aria-roledescription="carrusel"`).
+
+7. `components/Home/FAQ.tsx`
+
+* Acordeón de 6 preguntas típicas:
+
+  * ¿Cómo creo una vela a partir de una memoria?
+  * ¿Cuánto tarda el envío?
+  * ¿Puedo personalizar el mensaje del empaque?
+  * ¿Los aromas son terapéuticos? → **No, es una experiencia sensorial; consulta a un profesional para fines clínicos.**
+  * ¿De qué tamaño son las velas? (120g y 230g)
+  * Política de cambios.
+
+8. `components/Configurator/MemoryConfigurator.tsx`
+
+* **Wizard 3 pasos** con estado local y persistencia ligera en query `?step=`:
+
+  * **Paso 1 – Tu memoria:** textarea (≤280 chars), chips de `MEMORY_PRESETS` (imagen + título).
+  * **Paso 2 – Emociones:** multi-select de `Emotion`; sugerir notas mediante `EMOTION_MAP`.
+  * **Paso 3 – Notas/Aroma:** grid filtrable por `family` de `NOTES`, selección hasta 3.
+* **Sidebar de preview** fija (en desktop) con:
+
+  * Nombre sugerido de la vela (derivado de memoria/emociones).
+  * Notas elegidas, tamaño (`230g` por defecto, toggle a `120g`).
+  * **Precio**: 230g = `64900`, 120g = `39900` (usa `formatCOP`).
+  * SKU generado con `buildSKU`.
+  * Botón **“Agregar al carrito”** que emite `onAddToCart(config)` o `console.log(config)` si no hay carrito.
+* Accesibilidad: `aria-current="step"`, roles, labels; móvil first y responsive.
+
+9. `app/crear-vela/page.tsx`
+
+* Renderiza `<MemoryConfigurator/>`. Si hay `?preset=montana-boyaca`, precarga notas.
+
+10. `app/page.tsx` (Home)
+
+* Orden: `<Hero />` → sección “Crea tu vela en 3 pasos” (pasos ilustrados) → grid de presets de `MEMORY_PRESETS` con botón **“Configurar”** → `<UGCCarousel/>` → `<FAQ/>` → CTA final a `/crear-vela`.
+* Mantén aviso legal de “experiencia sensorial”.
+
+11. **Tailwind/config y estilos**
+
+* Si faltan colores, agrega a `tailwind.config`:
+
+```js
+extend:{
+  colors:{ cream:"#FBF6F1", coffee:"#3E3026", brand:{500:"#B9815D"} }
+}
+```
+
+* Tipografías con `next/font`: “Cormorant” (titulares) + “Inter” (UI).
+* Botones `rounded-2xl`, `shadow-md`, `transition`, `hover:translate-y-[1px]`.
+
+12. **Copys (sugeridos)**
+
+* CTA: “Crear mi vela”.
+* Sellos de confianza: “Hecho a mano · Envío nacional · Satisfacción garantizada”.
+* Aviso legal en footer: “Experiencia sensorial, no terapéutica”.
+
+13. **Criterios de aceptación**
+
+* Compila sin errores en Next 13/14 con App Router.
+* Responsive 320px–≥1280px.
+* Accesibilidad Lighthouse ≥ 90 en Home.
+* Todos los precios muestran **“IVA 19% incluido”**.
+* Sin reclamos médicos; tono cálido, cercano.
+* Si faltan imágenes, usar `/placeholder.jpg`.
+
+Crea/actualiza estos archivos y conéctalos. Deja ejemplos funcionales (placeholders si hace falta) y consola con los eventos clave del configurador.
