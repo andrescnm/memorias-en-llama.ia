@@ -69,7 +69,14 @@ async function seedData() {
     console.log('ℹ️ Badges already exist or error:', error);
   }
 
-  // Seed sample candles
+  // Get emotion IDs for candle associations
+  const emotionRecords = await db.select().from(emotions);
+  const emotionMap: Record<string, string> = {};
+  emotionRecords.forEach(emotion => {
+    emotionMap[emotion.name.toLowerCase()] = emotion.id;
+  });
+
+  // Seed sample candles with actual emotion IDs
   const candleData = [
     {
       name: 'Atardecer de Nostalgia',
@@ -77,7 +84,7 @@ async function seedData() {
       price: 4500000, // $45,000 COP in cents
       imageUrl: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
       scents: ['Vainilla', 'Canela', 'Madera de cedro'],
-      emotionIds: ['nostalgia', 'calma'],
+      emotionIds: [emotionMap['nostalgia'], emotionMap['calma']].filter(Boolean),
       rating: 480, // 4.8 stars * 100
       reviewCount: 23,
       isActive: true
@@ -88,7 +95,7 @@ async function seedData() {
       price: 3800000, // $38,000 COP in cents
       imageUrl: 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
       scents: ['Jazmín', 'Limón', 'Hierba fresca'],
-      emotionIds: ['alegria', 'esperanza'],
+      emotionIds: [emotionMap['alegría'], emotionMap['esperanza']].filter(Boolean),
       rating: 450, // 4.5 stars * 100
       reviewCount: 18,
       isActive: true
@@ -99,7 +106,7 @@ async function seedData() {
       price: 5200000, // $52,000 COP in cents
       imageUrl: 'https://images.unsplash.com/photo-1602874801006-c956ef5a6725?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
       scents: ['Rosa roja', 'Sándalo', 'Almizcle suave'],
-      emotionIds: ['amor', 'gratitud'],
+      emotionIds: [emotionMap['amor'], emotionMap['gratitud']].filter(Boolean),
       rating: 495, // 4.95 stars * 100
       reviewCount: 31,
       isActive: true

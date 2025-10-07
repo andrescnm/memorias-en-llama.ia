@@ -33,33 +33,7 @@ export default function Candles() {
     enabled: isAuthenticated && showRecommendations,
   });
 
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [isAuthenticated, authLoading, toast]);
-
-  useEffect(() => {
-    if (candlesError && isUnauthorizedError(candlesError as Error)) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [candlesError, toast]);
+  // Visitors can browse candles, no forced redirect needed
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();

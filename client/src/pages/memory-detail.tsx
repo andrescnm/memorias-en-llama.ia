@@ -98,19 +98,7 @@ export default function MemoryDetail() {
     },
   });
 
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [isAuthenticated, authLoading, toast]);
+  // Visitors can view memory details, no forced redirect needed
 
   const handleLike = () => {
     if (!isAuthenticated) return;

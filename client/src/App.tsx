@@ -16,16 +16,11 @@ function Router() {
 
   return (
     <Switch>
-      {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Route path="/" component={Home} />
-          <Route path="/memory/:id" component={MemoryDetail} />
-          <Route path="/profile" component={Profile} />
-          <Route path="/candles" component={Candles} />
-        </>
-      )}
+      <Route path="/landing" component={Landing} />
+      <Route path="/" component={Home} />
+      <Route path="/memory/:id" component={MemoryDetail} />
+      <Route path="/profile" component={Profile} />
+      <Route path="/candles" component={Candles} />
       <Route component={NotFound} />
     </Switch>
   );
