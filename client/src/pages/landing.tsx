@@ -12,9 +12,29 @@ export default function Landing() {
       <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <div className="flex items-center space-x-2">
-              <div className="text-primary text-2xl">🕯️</div>
-              <span className="font-serif text-xl font-semibold text-foreground">Memorias en Llama</span>
+            <div className="flex items-center space-x-8">
+              <a href="/landing" className="flex items-center space-x-2">
+                <div className="text-primary text-2xl">🕯️</div>
+                <span className="font-serif text-xl font-semibold text-foreground">Memorias en Llama</span>
+              </a>
+              
+              {/* Navigation Links */}
+              <div className="hidden md:flex items-center space-x-6">
+                <a 
+                  href="/" 
+                  className="text-foreground hover:text-primary transition-colors text-sm font-medium"
+                  data-testid="nav-explore"
+                >
+                  Explorar Memorias
+                </a>
+                <a 
+                  href="/candles" 
+                  className="text-foreground hover:text-primary transition-colors text-sm font-medium"
+                  data-testid="nav-candles"
+                >
+                  Catálogo de Velas
+                </a>
+              </div>
             </div>
             
             <div className="flex items-center space-x-4">
@@ -338,9 +358,9 @@ export default function Landing() {
             <div>
               <h4 className="font-semibold mb-4">Enlaces Rápidos</h4>
               <ul className="space-y-2">
-                <li><button onClick={handleLogin} className="text-background/70 hover:text-background transition-colors text-sm">Explorar Memorias</button></li>
+                <li><a href="/" className="text-background/70 hover:text-background transition-colors text-sm">Explorar Memorias</a></li>
+                <li><a href="/candles" className="text-background/70 hover:text-background transition-colors text-sm">Catálogo de Velas</a></li>
                 <li><button onClick={handleLogin} className="text-background/70 hover:text-background transition-colors text-sm">Crear Memoria</button></li>
-                <li><button onClick={handleLogin} className="text-background/70 hover:text-background transition-colors text-sm">Catálogo de Velas</button></li>
               </ul>
             </div>
 
